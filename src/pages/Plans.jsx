@@ -308,11 +308,12 @@ export default function Plans() {
 
   const adPlans = plans
     .filter(p => p.type === 'adsPlan' || ['creator', 'smallBusiness', 'corporate'].includes(p.category))
+    .filter(p => p.billingCycle === selectedCycle)
     .filter(p => {
       if (advertiserFilter === 'all') return true;
-      if (advertiserFilter === 'creator') return p.category === 'creator' || p.amount < 500;
-      if (advertiserFilter === 'smallBusiness') return p.category === 'smallBusiness' || (p.amount >= 500 && p.amount < 2500);
-      if (advertiserFilter === 'corporate') return p.category === 'corporate' || p.amount >= 2500;
+      if (advertiserFilter === 'creator') return p.category === 'creator' || p.name.toLowerCase().includes('creator') || p.name.toLowerCase().includes('launchpad') || p.name.toLowerCase().includes('orbit');
+      if (advertiserFilter === 'smallBusiness') return p.category === 'smallBusiness' || p.name.toLowerCase().includes('spark') || p.name.toLowerCase().includes('nebula') || p.name.toLowerCase().includes('enterprise');
+      if (advertiserFilter === 'corporate') return p.category === 'corporate' || p.name.toLowerCase().includes('horizon') || p.name.toLowerCase().includes('syndicate') || p.name.toLowerCase().includes('corporate');
       return true;
     })
     .sort((a, b) => a.amount - b.amount);
