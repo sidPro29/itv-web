@@ -2,7 +2,23 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ApiService } from '../api';
-import { ShieldCheck, Info, Loader2, CreditCard, X, Check, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
+import { 
+  ShieldCheck, 
+  Info, 
+  Loader2, 
+  CreditCard, 
+  X, 
+  Check, 
+  ChevronDown, 
+  ChevronUp, 
+  Sparkles, 
+  Tv, 
+  Megaphone,
+  Rocket,
+  Building,
+  Globe2,
+  Lock
+} from 'lucide-react';
 import './Plans.css';
 
 const STRIPE_KEYS = {
@@ -15,7 +31,9 @@ export default function Plans() {
   const navigate = useNavigate();
 
   const [plans, setPlans] = useState([]);
+  const [audienceTab, setAudienceTab] = useState('viewers'); // 'viewers' | 'advertisers'
   const [selectedCycle, setSelectedCycle] = useState('Monthly');
+  const [advertiserFilter, setAdvertiserFilter] = useState('all'); // 'all' | 'creator' | 'smallBusiness' | 'corporate'
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [expandedPlans, setExpandedPlans] = useState({});
@@ -27,49 +45,91 @@ export default function Plans() {
     }));
   };
 
+  const getPlanTagline = (plan) => {
+    if (plan.tagline) return plan.tagline;
+    const name = (plan.name || '').toLowerCase();
+    if (name.includes('explorer') || name.includes('basic sd')) return 'Essential space entertainment on a budget.';
+    if (name.includes('navigator') || name.includes('standard hd')) return 'Crisp high-definition streaming for true space enthusiasts.';
+    if (name.includes('commander') || name.includes('premium hd')) return 'The ultimate HD viewing experience with priority access.';
+    if (name.includes('cosmonaut') || name.includes('4k')) return 'Breathtaking cinematic immersion in stunning 4K resolution.';
+    if (name.includes('creator launchpad') || name.includes('blogger 1')) return 'Kickstart your brand presence within a targeted space community.';
+    if (name.includes('creator orbit') || name.includes('blogger 2')) return 'Double your impact and reach engaged science-fiction & science fans.';
+    if (name.includes('enterprise spark') || name.includes('small business 1')) return 'Direct brand integration for growing businesses in tech and science.';
+    if (name.includes('enterprise nebula') || name.includes('small business 2')) return 'Wider coverage and robust visibility across multiple iTV channels.';
+    if (name.includes('galactic horizon') || name.includes('business 1')) return 'Substantial brand exposure for industry leaders and major innovators.';
+    if (name.includes('cosmic syndicate') || name.includes('business 2')) return 'Ultimate network-wide dominance and premium title sponsorship integration.';
+    return plan.description || '';
+  };
+
+  const getPlanCTA = (plan, isActive) => {
+    if (isActive) return 'Current Active Plan';
+    if (plan.ctaText) return plan.ctaText;
+    const name = (plan.name || '').toLowerCase();
+    if (name.includes('explorer')) return 'Start Exploring';
+    if (name.includes('navigator')) return 'Choose Navigator';
+    if (name.includes('commander')) return 'Go Commander';
+    if (name.includes('cosmonaut') || name.includes('4k')) return 'Unlock 4K Ultra';
+    if (name.includes('creator launchpad')) return 'Launch Campaign';
+    if (name.includes('creator orbit')) return 'Expand Reach';
+    if (name.includes('enterprise spark')) return 'Partner with Us';
+    if (name.includes('enterprise nebula')) return 'Accelerate Growth';
+    if (name.includes('galactic horizon')) return 'Secure Horizon';
+    if (name.includes('cosmic syndicate')) return 'Claim Elite Status';
+    return 'Select Plan';
+  };
+
+  const getPlanBadge = (plan) => {
+    if (plan.badge) return plan.badge;
+    const name = (plan.name || '').toLowerCase();
+    if (name.includes('navigator')) return 'Most Popular';
+    if (name.includes('commander')) return 'Recommended';
+    if (name.includes('cosmonaut') && plan.billingCycle === 'Yearly') return 'Best Value';
+    if (name.includes('creator orbit')) return 'Popular for Creators';
+    if (name.includes('cosmic syndicate')) return 'Elite Corporate';
+    return null;
+  };
+
   const getPlanBenefits = (plan) => {
     if (!plan) return [];
     if (plan.benefits && plan.benefits.length > 0) {
       return plan.benefits;
     }
     const name = (plan.name || '').toLowerCase();
-    if (name.includes('4k')) {
+    if (name.includes('cosmonaut') || name.includes('4k')) {
       return [
-        'Ultra HD 4K streaming resolution on all supported devices',
-        'Watch full catalogue of shows, films, and space documentaries with no ad interruptions',
-        'Multi-screen streaming access (TV, mobile, tablet, and desktop)',
-        'Full access to the ITV Space Community Platform'
+        'Ultra-HD 4K streaming for awe-inspiring cosmic visuals.',
+        'Zero ads, zero interruptions—pure stellar entertainment.',
+        'Early access to original documentaries, director cuts, and high-end science features.',
+        'Multi-screen streaming access across TV, mobile, tablet & desktop.'
       ];
     }
-    if (name.includes('premium')) {
+    if (name.includes('commander') || name.includes('premium')) {
       return [
-        'Full HD (1080p) streaming resolution',
-        'Stream all premium series, films, and news ad-free',
-        'Multi-device streaming support',
-        'Full access to the ITV Space Community Platform'
+        'Premium High Definition streaming with enhanced audio depth.',
+        'Priority access to live space mission broadcasts and exclusive premieres.',
+        'Multi-device streaming support.',
+        'Full access to the ITV Space Community Platform.'
       ];
     }
-    if (name.includes('standard')) {
+    if (name.includes('navigator') || name.includes('standard')) {
       return [
-        'Full HD (1080p) streaming access',
-        'Watch trailers and selected shows with no ad interruptions',
-        'Full catalogue browsing and instant news alerts'
+        'Crystal-clear High Definition (HD) playback.',
+        'Expanded access to featured films, news segments, and special releases.',
+        'Uninterrupted, streamlined viewing experience.'
       ];
     }
-    if (name.includes('basic') || name.includes('avod')) {
+    if (name.includes('explorer') || name.includes('basic') || name.includes('avod')) {
       return [
-        'Standard Definition (SD 576p) streaming',
-        'Watch on 1 device',
-        'Access to trailers and selected catalogue shows',
-        'Customer support via email'
+        'Standard Definition (SD) streaming across supported devices.',
+        'Full access to our core library of space documentaries, sci-fi series, and indie films.',
+        'Ad-supported streaming experience.'
       ];
     }
     if (plan.type === 'adsPlan') {
       return [
-        'Video commercial runs during daily broadcasts',
-        'Press release published on ITV news page and all social media channels',
-        'Media coordination and digital marketing campaigns',
-        'Customer support via email'
+        'High-impact video commercial runs during daily broadcast programming',
+        'Official press release published on ITV news page and network social media',
+        'Targeted space demographic reach with audience impressions reporting'
       ];
     }
     return [
@@ -94,7 +154,7 @@ export default function Plans() {
       try {
         setLoading(true);
         const data = await ApiService.getPlans();
-        // Remove admin/test plans
+        // Remove internal admin test plans
         const filtered = (data || []).filter(p => !p.name.toLowerCase().includes('admin'));
         setPlans(filtered);
       } catch (err) {
@@ -158,14 +218,16 @@ export default function Plans() {
     return () => {
       clearTimeout(timer);
       if (card) {
-        card.destroy();
+        try {
+          card.unmount();
+        } catch (e) {}
       }
     };
   }, [isModalOpen, selectedPlan]);
 
   const handleSelectPlan = (plan) => {
     if (!currentUser) {
-      navigate('/login', { state: { from: '/plans' } });
+      navigate('/login');
       return;
     }
 
@@ -173,13 +235,11 @@ export default function Plans() {
     const activePlan = currentUser.activePlans?.find(ap => new Date(ap.expiryDate) > now);
 
     if (activePlan) {
-      // 1. Can't buy already active plan
       if (activePlan.planId === plan._id) {
         alert("This plan is already active on your account.");
         return;
       }
 
-      // 2. Can't buy plan with lower amount/month
       const activePlanDetails = plans.find(p => p._id === activePlan.planId);
       if (activePlanDetails) {
         const activeRate = activePlanDetails.billingCycle === 'Yearly' ? activePlanDetails.amount / 12 : activePlanDetails.amount;
@@ -213,10 +273,7 @@ export default function Plans() {
         return;
       }
 
-      // Call Backend Purchase API
       await ApiService.purchasePlan(selectedPlan._id, token.id);
-      
-      // Sync User details
       await refreshUser();
 
       setIsModalOpen(false);
@@ -241,50 +298,130 @@ export default function Plans() {
   }
 
   const activeUserPlan = currentUser?.activePlans?.find(ap => new Date(ap.expiryDate) > new Date());
-  
-  // Filter plans based strictly on the selected billing cycle
-  const filteredPlans = plans.filter(p => p.billingCycle === selectedCycle);
+
+  // Filter plans based on the selected audienceTab & billingCycle / category
+  const viewerPlans = plans
+    .filter(p => p.type !== 'adsPlan' && p.type !== 'community' && (p.category === 'viewer' || !p.category))
+    .filter(p => p.billingCycle === selectedCycle)
+    .filter(p => !p.name.includes('AVOD') && !p.name.includes('8.99€') && !p.name.includes('Yearly 59€'))
+    .sort((a, b) => a.amount - b.amount);
+
+  const adPlans = plans
+    .filter(p => p.type === 'adsPlan' || ['creator', 'smallBusiness', 'corporate'].includes(p.category))
+    .filter(p => {
+      if (advertiserFilter === 'all') return true;
+      if (advertiserFilter === 'creator') return p.category === 'creator' || p.amount < 500;
+      if (advertiserFilter === 'smallBusiness') return p.category === 'smallBusiness' || (p.amount >= 500 && p.amount < 2500);
+      if (advertiserFilter === 'corporate') return p.category === 'corporate' || p.amount >= 2500;
+      return true;
+    })
+    .sort((a, b) => a.amount - b.amount);
+
+  const activePlanList = audienceTab === 'viewers' ? viewerPlans : adPlans;
 
   return (
     <div className="plans-page">
       <div className="plans-ambient-bg"></div>
       
       <div className="plans-header-container animate-fade-in">
-        <h1 className="plans-title">Membership Levels</h1>
-        <p className="plans-subtitle">Unlock exclusive content and premium features</p>
+        <h1 className="plans-title">Membership & Advertising Plans</h1>
+        <p className="plans-subtitle">
+          {audienceTab === 'viewers' 
+            ? 'Unlock cinematic space documentaries, sci-fi series, and 4K Ultra-HD streaming'
+            : 'Targeted broadcast visibility, PR distribution, and high-impact sponsorship across iTV'}
+        </p>
 
-        {/* Toggle Switch */}
-        <div className="toggle-switch-wrapper">
-          <div className="toggle-switch">
-            <div className={`toggle-slider ${selectedCycle === 'Yearly' ? 'yearly' : ''}`}></div>
+        {/* Primary Audience Segment Toggle: For Viewers vs For Advertisers & Partners */}
+        <div className="audience-toggle-wrapper">
+          <button 
+            className={`audience-tab-btn ${audienceTab === 'viewers' ? 'active' : ''}`}
+            onClick={() => setAudienceTab('viewers')}
+          >
+            <Tv size={18} />
+            <span>For Viewers (Streaming)</span>
+          </button>
+          <button 
+            className={`audience-tab-btn ${audienceTab === 'advertisers' ? 'active' : ''}`}
+            onClick={() => setAudienceTab('advertisers')}
+          >
+            <Megaphone size={18} />
+            <span>For Advertisers & Partners</span>
+          </button>
+        </div>
+
+        {/* Secondary Sub-Toggles */}
+        {audienceTab === 'viewers' ? (
+          <div className="toggle-switch-wrapper">
+            <div className="toggle-switch">
+              <div className={`toggle-slider ${selectedCycle === 'Yearly' ? 'yearly' : ''}`}></div>
+              <button 
+                className={`toggle-btn ${selectedCycle === 'Monthly' ? 'active' : ''}`}
+                onClick={() => setSelectedCycle('Monthly')}
+              >
+                Monthly
+              </button>
+              <button 
+                className={`toggle-btn ${selectedCycle === 'Yearly' ? 'active' : ''}`}
+                onClick={() => setSelectedCycle('Yearly')}
+              >
+                Yearly <span className="save-badge">Save ~15%</span>
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="advertiser-filter-pills">
             <button 
-              className={`toggle-btn ${selectedCycle === 'Monthly' ? 'active' : ''}`}
-              onClick={() => setSelectedCycle('Monthly')}
+              className={`filter-pill ${advertiserFilter === 'all' ? 'active' : ''}`}
+              onClick={() => setAdvertiserFilter('all')}
             >
-              Monthly
+              All Advertising Tiers
             </button>
             <button 
-              className={`toggle-btn ${selectedCycle === 'Yearly' ? 'active' : ''}`}
-              onClick={() => setSelectedCycle('Yearly')}
+              className={`filter-pill ${advertiserFilter === 'creator' ? 'active' : ''}`}
+              onClick={() => setAdvertiserFilter('creator')}
             >
-              Yearly
+              <Rocket size={14} /> Creators & Bloggers (€199 - €299)
+            </button>
+            <button 
+              className={`filter-pill ${advertiserFilter === 'smallBusiness' ? 'active' : ''}`}
+              onClick={() => setAdvertiserFilter('smallBusiness')}
+            >
+              <Building size={14} /> Small Business (€999 - €1,999)
+            </button>
+            <button 
+              className={`filter-pill ${advertiserFilter === 'corporate' ? 'active' : ''}`}
+              onClick={() => setAdvertiserFilter('corporate')}
+            >
+              <Globe2 size={14} /> Corporate & Title (€2,999 - €4,999)
             </button>
           </div>
-        </div>
+        )}
       </div>
 
       {error && <div className="plans-error">{error}</div>}
 
+      {/* Plans List */}
       <div className="plans-list-wrapper animate-fade-in" style={{ animationDelay: '0.1s' }}>
-        {filteredPlans.map((plan) => {
+        {activePlanList.map((plan) => {
           const isActive = activeUserPlan?.planId === plan._id;
           const benefits = getPlanBenefits(plan);
           const isExpanded = !!expandedPlans[plan._id];
           const isAds = plan.type === 'adsPlan';
+          const badgeText = getPlanBadge(plan);
+          const tagline = getPlanTagline(plan);
+          const ctaText = getPlanCTA(plan, isActive);
           const visibleBenefits = isExpanded ? benefits : benefits.slice(0, 3);
           
           return (
-            <div key={plan._id} className={`plan-card-row ${isActive ? 'active-border' : ''}`}>
+            <div key={plan._id} className={`plan-card-row ${isActive ? 'active-border' : ''} ${badgeText ? 'has-badge' : ''}`}>
+              
+              {/* Optional Top Right Badge */}
+              {badgeText && (
+                <div className={`plan-floating-badge ${badgeText.toLowerCase().includes('value') || badgeText.toLowerCase().includes('popular') ? 'badge-hot' : 'badge-gold'}`}>
+                  {badgeText}
+                </div>
+              )}
+
               <div className="plan-card-top">
                 <div className="plan-card-info-side">
                   <div className="plan-badge-wrapper">
@@ -293,9 +430,14 @@ export default function Plans() {
                     ) : (
                       <span className="plan-type-badge regular-badge">Streaming Membership</span>
                     )}
+                    {plan.billingCycle === 'Yearly' && (
+                      <span className="plan-type-badge annual-badge">Annual Plan</span>
+                    )}
                   </div>
+
                   <h3 className="plan-name">{plan.name}</h3>
-                  <p className="plan-tax-note">Customers in IT will be charged 20% tax.</p>
+                  {tagline && <p className="plan-tagline">{tagline}</p>}
+                  <p className="plan-tax-note">VAT/GST is added upon checkout (Customers in IT charged 20% tax).</p>
                 </div>
 
                 <div className="plan-card-price-side">
@@ -310,7 +452,7 @@ export default function Plans() {
                     onClick={() => handleSelectPlan(plan)}
                     disabled={isActive}
                   >
-                    {isActive ? 'Active' : 'Select'}
+                    {ctaText}
                   </button>
                 </div>
               </div>
@@ -322,7 +464,7 @@ export default function Plans() {
                   
                   <div className="plan-benefits-header">
                     <Sparkles size={14} className="benefits-sparkle-icon" />
-                    <span>Included in this plan:</span>
+                    <span>Key Features & Presentation:</span>
                   </div>
 
                   <ul className="plan-benefits-list">
@@ -354,70 +496,116 @@ export default function Plans() {
             </div>
           );
         })}
+
+        {activePlanList.length === 0 && (
+          <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)' }}>
+            <p>No plans found for this filter.</p>
+          </div>
+        )}
       </div>
 
-      {/* STRIPE POPUP MODAL OVERLAY */}
+      {/* Space Community Platform Banner on Plans Page */}
+      <div className="community-plans-crosslink-banner animate-fade-in">
+        <div className="crosslink-content">
+          <div className="crosslink-badge">
+            <Sparkles size={14} /> ITV Space Community
+          </div>
+          <h3>Looking for Space Community & Professional Networking?</h3>
+          <p>
+            Connect with aerospace pioneers, verify your professional standing, and access private direct voice & video calls starting at €1.99/mo.
+          </p>
+        </div>
+        <a 
+          href="https://community.interplanetary.tv/upgrade" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="btn-crosslink"
+        >
+          Explore Community Tiers →
+        </a>
+      </div>
+
+      {/* Stripe Payment Modal */}
       {isModalOpen && selectedPlan && (
-        <div className="payment-modal-overlay" onClick={() => setIsModalOpen(false)}>
-          <div className="payment-modal-card" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-overlay animate-fade-in" onClick={() => setIsModalOpen(false)}>
+          <div className="modal-content glass-panel animate-scale-up" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h2>Subscribe to {selectedPlan.name}</h2>
-              <button className="close-btn" onClick={() => setIsModalOpen(false)}>
+              <div className="modal-title-wrap">
+                <CreditCard className="modal-icon" size={24} />
+                <h2>Complete Your Subscription</h2>
+              </div>
+              <button className="modal-close-btn" onClick={() => setIsModalOpen(false)}>
                 <X size={20} />
               </button>
             </div>
 
-            <p className="modal-price-label">
-              Price: €{selectedPlan.amount} / {selectedPlan.billingCycle}
-            </p>
-
-            {/* Modal Mini Benefits */}
-            <div className="modal-benefits-preview">
-              <span className="modal-preview-title">Highlights:</span>
-              <ul className="modal-preview-list">
-                {getPlanBenefits(selectedPlan).slice(0, 3).map((b, i) => (
-                  <li key={i}>
-                    <Check size={12} color="#00c6ff" style={{ display: 'inline', marginRight: 6 }} />
-                    {b}
-                  </li>
-                ))}
-              </ul>
+            <div className="modal-plan-summary">
+              <div>
+                <span className="summary-badge">{selectedPlan.type === 'adsPlan' ? 'Commercial Advertising' : 'Streaming Membership'}</span>
+                <h3 className="summary-name">{selectedPlan.name}</h3>
+                {selectedPlan.tagline && <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '4px 0 0 0' }}>{selectedPlan.tagline}</p>}
+              </div>
+              <div className="summary-price-wrap">
+                <span className="summary-price">€{selectedPlan.amount}</span>
+                <span className="summary-cycle">/ {selectedPlan.billingCycle === 'Yearly' ? 'Year' : 'Month'}</span>
+              </div>
             </div>
 
+            {/* Mini preview of benefits in modal */}
+            {getPlanBenefits(selectedPlan).length > 0 && (
+              <div className="modal-benefits-preview">
+                <div className="modal-benefits-title">Included Highlights:</div>
+                <ul>
+                  {getPlanBenefits(selectedPlan).slice(0, 3).map((b, idx) => (
+                    <li key={idx}><Check size={12} color="#00c6ff" style={{ flexShrink: 0 }} /> <span>{b}</span></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <p className="modal-tax-notice">
+              <Info size={14} />
+              <span>VAT or GST is added upon checkout. (Customers in IT charged 20% tax).</span>
+            </p>
+
             <form onSubmit={handlePaymentSubmit} className="payment-form">
-              <div className="stripe-input-wrapper">
-                <div id="stripe-card-element" ref={cardElementRef}></div>
+              <div className="form-group">
+                <label className="form-label">Card Details</label>
+                <div ref={cardElementRef} className="stripe-card-element-container"></div>
               </div>
 
-              {paymentError && <div className="stripe-error-message">{paymentError}</div>}
+              {paymentError && (
+                <div className="payment-error-alert animate-shake">
+                  {paymentError}
+                </div>
+              )}
 
-              <div className="modal-actions">
-                <button 
-                  type="submit" 
-                  className="btn-pay" 
-                  disabled={processing || !stripeInstance}
-                >
-                  {processing ? (
-                    <>
-                      <Loader2 className="animate-spin" size={16} />
-                      <span>Processing...</span>
-                    </>
-                  ) : (
-                    <span>{isProduction ? 'Pay Now' : 'Pay Now (Test Mode)'}</span>
-                  )}
-                </button>
-                <button 
-                  type="button" 
-                  className="btn-cancel" 
-                  onClick={() => setIsModalOpen(false)}
-                >
-                  Cancel
-                </button>
-              </div>
+              <button 
+                type="submit" 
+                className="modal-submit-btn" 
+                disabled={processing}
+              >
+                {processing ? (
+                  <>
+                    <Loader2 className="animate-spin" size={18} />
+                    <span>Processing Securely...</span>
+                  </>
+                ) : (
+                  <>
+                    <ShieldCheck size={18} />
+                    <span>Pay €{selectedPlan.amount} & Activate</span>
+                  </>
+                )}
+              </button>
             </form>
+
+            <div className="modal-security-note">
+              <span>🔒 256-Bit Encrypted Payment powered by Stripe</span>
+            </div>
           </div>
         </div>
       )}
+
     </div>
   );
 }

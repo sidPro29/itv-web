@@ -597,3 +597,218 @@
     font-size: 0.85rem;
   }
 }
+
+
+/* ============================================================
+   NEW AUDIENCE SEGMENT TOGGLE & ADVERTISER PILLS
+   ============================================================ */
+.audience-toggle-wrapper {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 40px;
+  padding: 6px;
+  gap: 8px;
+  margin-bottom: 1.8rem;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.audience-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.98rem;
+  padding: 10px 24px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.audience-tab-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.audience-tab-btn.active {
+  background: linear-gradient(135deg, #007aff 0%, #004094 100%);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(0, 122, 255, 0.5);
+}
+
+.advertiser-filter-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+.filter-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-pill:hover {
+  color: #fff;
+  border-color: rgba(0, 198, 255, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.filter-pill.active {
+  background: rgba(0, 198, 255, 0.15);
+  border-color: #00f2fe;
+  color: #00f2fe;
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+}
+
+.save-badge {
+  font-size: 0.72rem;
+  background: #38ef7d;
+  color: #051a0e;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 8px;
+  margin-left: 4px;
+}
+
+.plan-tagline {
+  font-size: 0.95rem;
+  color: #00c6ff;
+  font-weight: 500;
+  margin: 4px 0 6px 0;
+  line-height: 1.4;
+}
+
+.plan-card-row.has-badge {
+  position: relative;
+}
+
+.plan-floating-badge {
+  position: absolute;
+  top: -12px;
+  right: 28px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 3px 14px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.plan-floating-badge.badge-hot {
+  background: linear-gradient(135deg, #00f2fe 0%, #007aff 100%);
+  color: #ffffff;
+}
+
+.plan-floating-badge.badge-gold {
+  background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+  color: #000000;
+}
+
+.plan-type-badge.annual-badge {
+  background: rgba(56, 239, 125, 0.15);
+  color: #38ef7d;
+  border: 1px solid rgba(56, 239, 125, 0.35);
+  margin-left: 6px;
+}
+
+/* Community Crosslink Banner on Plans Page */
+.community-plans-crosslink-banner {
+  width: 100%;
+  max-width: 960px;
+  margin-top: 3.5rem;
+  background: linear-gradient(135deg, rgba(0, 122, 255, 0.1) 0%, rgba(121, 40, 202, 0.15) 100%);
+  border: 1px solid rgba(0, 198, 255, 0.3);
+  border-radius: 20px;
+  padding: 2rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+}
+
+.crosslink-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #00f2fe;
+  margin-bottom: 8px;
+}
+
+.crosslink-content h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 6px 0;
+}
+
+.crosslink-content p {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.btn-crosslink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #007aff 0%, #004094 100%);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 12px 24px;
+  border-radius: 24px;
+  white-space: nowrap;
+  box-shadow: 0 0 15px rgba(0, 122, 255, 0.4);
+  transition: all 0.2s ease;
+}
+
+.btn-crosslink:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(0, 122, 255, 0.6);
+}
+
+@media (max-width: 768px) {
+  .audience-toggle-wrapper {
+    width: 100%;
+    flex-direction: column;
+    border-radius: 20px;
+  }
+  .audience-tab-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .community-plans-crosslink-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+  }
+  .btn-crosslink {
+    width: 100%;
+    justify-content: center;
+  }
+}
