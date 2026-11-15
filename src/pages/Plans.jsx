@@ -365,7 +365,8 @@ export default function Plans() {
                 className={`toggle-btn ${selectedCycle === 'Yearly' ? 'active' : ''}`}
                 onClick={() => setSelectedCycle('Yearly')}
               >
-                Yearly <span className="save-badge">Save ~15%</span>
+                <span>Yearly</span>
+                <span className="save-badge">Save 15%</span>
               </button>
             </div>
           </div>
