@@ -304,7 +304,12 @@ export default function Plans() {
     .filter(p => p.type !== 'adsPlan' && p.type !== 'community' && (p.category === 'viewer' || !p.category))
     .filter(p => p.billingCycle === selectedCycle)
     .filter(p => !p.name.includes('AVOD') && !p.name.includes('8.99€') && !p.name.includes('Yearly 59€'))
-    .sort((a, b) => a.amount - b.amount);
+    .sort((a, b) => {
+      if (a.order !== undefined && b.order !== undefined && a.order !== b.order) {
+        return a.order - b.order;
+      }
+      return a.amount - b.amount;
+    });
 
   const adPlans = plans
     .filter(p => p.type === 'adsPlan' || ['creator', 'smallBusiness', 'corporate'].includes(p.category))
@@ -316,7 +321,12 @@ export default function Plans() {
       if (advertiserFilter === 'corporate') return p.category === 'corporate' || p.name.toLowerCase().includes('horizon') || p.name.toLowerCase().includes('syndicate') || p.name.toLowerCase().includes('corporate');
       return true;
     })
-    .sort((a, b) => a.amount - b.amount);
+    .sort((a, b) => {
+      if (a.order !== undefined && b.order !== undefined && a.order !== b.order) {
+        return a.order - b.order;
+      }
+      return a.amount - b.amount;
+    });
 
   const activePlanList = audienceTab === 'viewers' ? viewerPlans : adPlans;
 
