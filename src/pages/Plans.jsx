@@ -188,16 +188,17 @@ export default function Plans() {
           card = elements.create('card', {
             style: {
               base: {
-                color: '#32325d',
+                color: '#ffffff',
+                iconColor: '#00c6ff',
                 fontFamily: '"Outfit", sans-serif',
                 fontSize: '16px',
                 '::placeholder': {
-                  color: '#aab7c4'
+                  color: '#94a3b8'
                 }
               },
               invalid: {
-                color: '#fa755a',
-                iconColor: '#fa755a'
+                color: '#ff6b6b',
+                iconColor: '#ff6b6b'
               }
             }
           });
