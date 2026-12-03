@@ -114,6 +114,11 @@ export default function Details() {
       return;
     }
 
+    if (user.role === 'superAdmin' || user.role === 'admin') {
+      setHasAccess(true);
+      return;
+    }
+
     let userMaxAmount = 0;
     let directMatch = false;
 
