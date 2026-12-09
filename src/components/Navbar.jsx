@@ -25,12 +25,8 @@ export default function Navbar() {
   };
 
   const handleCommunityClick = () => {
-    if (hasActiveSubscription()) {
-      const communityUrl = import.meta.env.VITE_COMMUNITY_URL || 'https://community.interplanetary.tv';
-      window.open(communityUrl, '_blank', 'noopener,noreferrer');
-    } else {
-      setShowCommunityModal(true);
-    }
+    const communityUrl = import.meta.env.VITE_COMMUNITY_URL || 'https://community.interplanetary.tv';
+    window.open(communityUrl, '_blank', 'noopener,noreferrer');
   };
 
   // Listen to window scroll to change header opacity

@@ -16,13 +16,8 @@ export default function CommunityFloatingButton() {
   };
 
   const handleClick = () => {
-    if (hasActiveSubscription()) {
-      // Redirect to Community Platform in a new tab
-      const communityUrl = import.meta.env.VITE_COMMUNITY_URL || 'https://community.interplanetary.tv';
-      window.open(communityUrl, '_blank', 'noopener,noreferrer');
-    } else {
-      setShowModal(true);
-    }
+    const communityUrl = import.meta.env.VITE_COMMUNITY_URL || 'https://community.interplanetary.tv';
+    window.open(communityUrl, '_blank', 'noopener,noreferrer');
   };
 
   const handleGoToPlans = () => {
