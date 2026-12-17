@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Search, User, Play, Menu, X, LogOut, ChevronDown, Users, Sparkles, Lock, ArrowRight, Headphones } from 'lucide-react';
+import { Search, User, Play, Menu, X, LogOut, ChevronDown, Users, Sparkles, Lock, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import './Navbar.css';
 import './CommunityFloatingButton.css';
@@ -185,15 +185,6 @@ export default function Navbar() {
               </Link>
             )}
 
-            <button 
-              className="nav-header-support-btn" 
-              onClick={() => window.dispatchEvent(new CustomEvent('open-support-chat'))} 
-              title="Live Support Chat"
-            >
-              <Headphones size={15} />
-              <span>Support</span>
-            </button>
-
             <button className="nav-community-btn" onClick={handleCommunityClick} title="Explore ITV Space Community">
               <Users size={15} />
               <span>Space Community</span>
@@ -233,15 +224,6 @@ export default function Navbar() {
               <Link to="/plans" className={`mobile-nav-link ${location.pathname === '/plans' ? 'active' : ''}`} onClick={closeMobileMenu}>Plans & Advertise</Link>
               <Link to="/advisors" className={`mobile-nav-link ${location.pathname === '/advisors' ? 'active' : ''}`} onClick={closeMobileMenu}>Advisors</Link>
               <Link to="/search" className={`mobile-nav-link ${location.pathname === '/search' ? 'active' : ''}`} onClick={closeMobileMenu}>Search</Link>
-
-              <button 
-                className="mobile-nav-link" 
-                onClick={() => { closeMobileMenu(); window.dispatchEvent(new CustomEvent('open-support-chat')); }}
-                style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#00c6ff', background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left', font: 'inherit', padding: '12px 16px' }}
-              >
-                <Headphones size={18} />
-                <span>Live Support</span>
-              </button>
 
               <button className="mobile-nav-community-btn" onClick={() => { closeMobileMenu(); handleCommunityClick(); }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
