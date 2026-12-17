@@ -133,6 +133,7 @@ export default function Navbar() {
             </div>
 
             <Link to="/plans" className={`nav-link ${location.pathname === '/plans' ? 'active' : ''}`}>Plans & Advertise</Link>
+            <Link to="/advisors" className={`nav-link ${location.pathname === '/advisors' ? 'active' : ''}`}>Advisors</Link>
           </nav>
 
           <div className="navbar-spacer" style={{ flex: 1 }}></div>
@@ -230,6 +231,7 @@ export default function Navbar() {
               )}
 
               <Link to="/plans" className={`mobile-nav-link ${location.pathname === '/plans' ? 'active' : ''}`} onClick={closeMobileMenu}>Plans & Advertise</Link>
+              <Link to="/advisors" className={`mobile-nav-link ${location.pathname === '/advisors' ? 'active' : ''}`} onClick={closeMobileMenu}>Advisors</Link>
               <Link to="/search" className={`mobile-nav-link ${location.pathname === '/search' ? 'active' : ''}`} onClick={closeMobileMenu}>Search</Link>
 
               <button 

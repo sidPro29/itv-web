@@ -16,6 +16,7 @@ import VideoGrid from './pages/VideoGrid';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfUse from './pages/TermsOfUse';
 import Faq from './pages/Faq';
+import Advisors from './pages/Advisors';
 import CookieConsent from './components/CookieConsent';
 import SupportChatWidget from './components/SupportChatWidget';
 import './index.css';
@@ -42,6 +43,7 @@ function App() {
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms-of-use" element={<TermsOfUse />} />
               <Route path="/faq" element={<Faq />} />
+              <Route path="/advisors" element={<Advisors />} />
             </Routes>
           </main>
           <Footer />

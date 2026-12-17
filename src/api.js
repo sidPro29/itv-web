@@ -138,5 +138,9 @@ export const ApiService = {
 
   async getApks() {
     return this.fetchJson('/apks');
+  },
+
+  async getAdvisors() {
+    return this.fetchJson('/community/advisors');
   }
 };

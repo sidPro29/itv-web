@@ -110,6 +110,7 @@ export default function Footer({ forceShow }) {
             <Link to="/news">News</Link>
             <Link to="/search">Search</Link>
             <Link to="/plans">Subscription Plans</Link>
+            <Link to="/advisors">Advisory Board</Link>
           </div>
 
           <div className="footer-column">
